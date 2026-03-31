@@ -1,16 +1,27 @@
-# LoopCI Implementation Plan (Phase 0 bootstrap)
+# LoopCI Implementation Plan Progress
 
-This repository now includes a minimal Phase 0 scaffold to support iterative implementation:
+## Phase 0 (completed)
 
 - Bun workspace with app/package boundaries
 - `apps/cli` scaffold
 - `apps/control-plane` scaffold
 - `packages/workflow-parser` scaffold
 - Example workflow fixtures
-- Baseline lint/format/typecheck scripts
 
-## Next milestone (Phase 1)
+## Phase 1 (in progress)
 
-1. Expand parser coverage for GitHub Actions subset (`jobs`, `needs`, `env`, `working-directory`).
-2. Add validation + capability reporting for unsupported features.
-3. Add fixtures and parser-focused unit tests.
+Implemented parser support for:
+
+- workflow `name`
+- `jobs`
+- `needs` (string or inline list)
+- job-level `env`
+- step-level `env`
+- job/step `working-directory`
+- capability reporting for unsupported fields (`uses`, `if`, `defaults`, etc.)
+
+## Next up
+
+1. Add DAG normalization output for execution planning.
+2. Start run-state persistence schema for Phase 2.
+3. Implement deterministic run/job/step state transitions.

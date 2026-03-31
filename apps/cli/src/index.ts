@@ -1,11 +1,11 @@
 #!/usr/bin/env bun
-import { parseWorkflowFromFile } from "../../../packages/workflow-parser/src/index";
+import { parseWorkflowWithReportFromFile } from "../../../packages/workflow-parser/src/index";
 
 const [, , command = "help", arg] = process.argv;
 
 async function main() {
   if (command === "help") {
-    console.log(`LoopCI CLI (Phase 0 scaffold)\n\nCommands:\n  loopci run <workflow-file>\n  loopci watch\n  loopci inspect <run-id>\n  loopci retry <step-id>\n  loopci explain <step-id>`);
+    console.log(`LoopCI CLI (Phase 1 scaffold)\n\nCommands:\n  loopci run <workflow-file>\n  loopci watch\n  loopci inspect <run-id>\n  loopci retry <step-id>\n  loopci explain <step-id>`);
     return;
   }
 
@@ -16,8 +16,18 @@ async function main() {
       return;
     }
 
-    const workflow = await parseWorkflowFromFile(arg);
-    console.log(`Loaded workflow '${workflow.name}' with ${workflow.jobs.length} job(s).`);
+    const result = await parseWorkflowWithReportFromFile(arg);
+    console.log(
+      `Loaded workflow '${result.workflow.name}' with ${result.workflow.jobs.length} job(s).`
+    );
+
+    if (!result.capabilityReport.supported) {
+      console.log("\nCapability report (unsupported features):");
+      for (const issue of result.capabilityReport.issues) {
+        console.log(`- [${issue.path}] ${issue.feature}: ${issue.reason}`);
+      }
+    }
+
     return;
   }
 

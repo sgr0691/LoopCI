@@ -6,20 +6,18 @@ LoopCI runs GitHub Actions-style workflows locally, pauses on failure, exposes s
 
 ## Current status
 
-This repository currently contains a **Phase 0 bootstrap** of the implementation plan:
+This repository currently contains:
 
-- Bun workspace with app/package boundaries
-- CLI scaffold (`apps/cli`)
-- Control-plane scaffold (`apps/control-plane`)
-- Workflow parser package (`packages/workflow-parser`)
-- Example fixtures (`examples/workflows`)
+- ✅ Phase 0 bootstrap (workspace, CLI, control-plane, parser package)
+- 🚧 Phase 1 parser expansion (`needs`, `env`, `working-directory`, capability report)
 
 ## Quick start
 
 ```bash
 bun run check:deps
 bun test
-bun run apps/cli/src/index.ts run examples/workflows/node-test.yml
+bun run apps/cli/src/index.ts run examples/workflows/phase1-supported.yml
+bun run apps/cli/src/index.ts run examples/workflows/phase1-unsupported.yml
 bun run apps/control-plane/src/server.ts
 ```
 

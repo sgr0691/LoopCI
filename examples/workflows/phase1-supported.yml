@@ -1,0 +1,21 @@
+name: Phase1 Supported
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build
+        run: bun run build
+
+  test:
+    needs: build
+    env:
+      NODE_ENV: test
+    working-directory: apps/web
+    steps:
+      - name: Test
+        env:
+          FOO: bar
+        working-directory: apps/web
+        run: bun test

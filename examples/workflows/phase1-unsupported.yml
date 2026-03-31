@@ -1,0 +1,13 @@
+name: Phase1 Unsupported
+on: [push]
+
+jobs:
+  test:
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        if: github.ref == 'refs/heads/main'
+        run: bun test

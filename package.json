@@ -1,0 +1,19 @@
+{
+  "name": "loopci",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Agent-native local CI runtime",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "bun run --filter '*' build",
+    "dev": "bun run --filter '@loopci/control-plane' dev",
+    "test": "bun test",
+    "check:deps": "bash scripts/check-no-axios.sh"
+  },
+  "engines": {
+    "bun": ">=1.2.0"
+  }
+}

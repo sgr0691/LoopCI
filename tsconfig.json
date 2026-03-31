@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "files": [],
+  "references": [
+    { "path": "./apps/cli" },
+    { "path": "./apps/control-plane" },
+    { "path": "./packages/workflow-parser" }
+  ]
+}
